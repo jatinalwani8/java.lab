@@ -1,0 +1,74 @@
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node prev, next;
+
+    Node(int data) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        
+        int N = sc.nextInt();
+        if (N <= 0) return;
+
+        // Create doubly linked list
+        Node head = new Node(sc.nextInt());
+        Node tail = head;
+
+        for (int i = 1; i < N; i++) {
+            Node newNode = new Node(sc.nextInt());
+            tail.next = newNode;
+            newNode.prev = tail;
+            tail = newNode;
+        }
+
+        int X = sc.nextInt();
+        int P = sc.nextInt();
+
+        // Traverse to index P
+        Node curr = head;
+        for (int i = 0; i < P && curr != null; i++) {
+            curr = curr.next;
+        }
+
+        // Insert new node after curr
+        if (curr != null) {
+            Node newNode = new Node(X);
+            newNode.next = curr.next;
+            newNode.prev = curr;
+            
+            if (curr.next != null) {
+                curr.next.prev = newNode;
+            } else {
+                tail = newNode; // Inserted at the end
+            }
+            curr.next = newNode;
+        }
+
+        // Print head to tail
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + (temp.next != null ? " " : ""));
+            temp = temp.next;
+        }
+        System.out.println();
+
+        // Print tail to head
+        temp = tail;
+        while (temp != null) {
+            System.out.print(temp.data + (temp.prev != null ? " " : ""));
+            temp = temp.prev;
+        }
+        System.out.println();
+        
+        sc.close();
+    }
+}
